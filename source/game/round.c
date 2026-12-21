@@ -139,7 +139,7 @@ static int round_hand_row_get_size(void);
 static int hand_sel_idx_to_card_idx(int selection_index);
 
 // clang-format off
-static SelectionGridRow game_round_selection_rows[] = {
+static const SelectionGridRow game_round_selection_rows[] = {
     {
         0,
         jokers_sel_row_get_size,
@@ -186,7 +186,7 @@ static bool can_play_hand(void);
 
 // clang-format off
 // Array of buttons by horizontal selection index (x)
-static Button game_round_buttons[] = {
+static const Button game_round_buttons[] = {
     {PLAY_HAND_BTN_BORDER_PAL_IDX,    PLAY_HAND_BTN_PAL_IDX, round_play_hand_on_pressed,    can_play_hand   },
     {SORT_BY_RANK_BTN_BORDER_PAL_IDX, SORT_BTNS_PAL_IDX,     round_sort_by_rank_on_pressed, NULL            },
     {SORT_BY_SUIT_BTN_BORDER_PAL_IDX, SORT_BTNS_PAL_IDX,     round_sort_by_suit_on_pressed, NULL            },
@@ -1794,7 +1794,7 @@ static inline bool play_scoring_cards_update(void)
             snprintf(score_buffer, sizeof(score_buffer), "+%hhu", card_value);
             tte_write(score_buffer);
 
-            card_object_shake(scored_card_object, SFX_CHIPS_CARD);
+            sprite_object_shake((SpriteObject*)scored_card_object, SFX_CHIPS_CARD);
 
             // Relocated card scoring logic here
             g_game_vars.chips = u32_protected_add(g_game_vars.chips, card_value);
@@ -1886,7 +1886,7 @@ static inline bool play_scoring_held_cards_update(int played_idx)
                     JOKER_EVENT_ON_CARD_HELD
                 ))
             {
-                card_object_shake(hand[s_scored_card_index], SFX_CARD_SELECT);
+                sprite_object_shake((SpriteObject*)hand[s_scored_card_index], SFX_CARD_SELECT);
                 return true;
             }
             s_joker_scored_itr = list_itr_create(get_jokers_list());
@@ -2077,7 +2077,7 @@ static inline void played_cards_update_loop(void)
             continue;
         }
 
-        if (card_object_get_sprite(s_played_hand[played_idx]) == NULL)
+        if (sprite_object_get_sprite((SpriteObject*)s_played_hand[played_idx]) == NULL)
         {
             // Offset the index so played cards don't overlap with the hand
             // and for example get overwritten when it the hand is reordered
